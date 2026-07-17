@@ -1,6 +1,12 @@
 using BlazingPizza;
+using System.Globalization;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Set Nigerian culture so prices display in Naira (₦)
+var supportedCulture = new CultureInfo("en-NG");
+CultureInfo.DefaultThreadCurrentCulture = supportedCulture;
+CultureInfo.DefaultThreadCurrentUICulture = supportedCulture;
 
 builder.Services.AddRazorPages();
 builder.Services.AddServerSideBlazor();
